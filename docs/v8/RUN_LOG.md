@@ -730,3 +730,44 @@ Create a reviewed runtime architecture decision comparing the existing Python co
 ### Next
 
 Review the core schema-version-7 startup guard PR and define an explicit, human-approved, idempotent reconciliation path for an interrupted workflow stage. Keep the populated hosted database read-only until current backup/export and independent restore/read-back are verified.
+
+
+## Run 16 — 2026-12-01: hosted runtime, PostgreSQL and release evidence
+
+**Pre-run Studio head:** 53886cf8d5f8bcffe883157cef47a087061f2765.  
+**Rollback branch:** backup/v8-foundation-pre-run16-hosted-audit-20261201.  
+**New audit:** [RUN16_HOSTED_ENVIRONMENT_AUDIT.md](./RUN16_HOSTED_ENVIRONMENT_AUDIT.md).
+
+### Completed
+
+- Rechecked both repository default branches, the existing Studio foundation PR and core recovery-inspection PR.
+- Rechecked exact-head Studio and core GitHub Actions runs, including job-step summaries and test logs.
+- Rechecked Render service configuration, deployments, events, logs and managed PostgreSQL inventory.
+- Rechecked Neon project, all branch states, endpoints, role metadata, credentials metadata and default-branch snapshot schedule.
+- Recorded the live endpoint access failure and exact production-readiness boundaries in the new audit document.
+
+### Verified
+
+- Studio feature branch before this run: 104 ahead / 0 behind main, 29 changed paths, 0 removed paths. PR #13 remains draft.
+- Studio mobile CI run [45536029645](https://github.com/soueilouay-creator/uneXpected-ai-studio/actions/runs/45536029645): 40/40 Node tests, 1/1 real Chromium IndexedDB round-trip, syntax checks and Docker build all passed.
+- Studio TAAFT CI run [45536029689](https://github.com/soueilouay-creator/uneXpected-ai-studio/actions/runs/45536029689): 3/3 passed.
+- Core PR #19 exact-head CI run [46341575599](https://github.com/soueilouay-creator/uneXxxx/actions/runs/46341575599): 463 passed / 3 skipped, PostgreSQL 17 release proof 18/18 passed, renderer E2E and source inventory checks completed successfully.
+- Core PR #19 provides a read-only recovery-inspection route but still uses a single shared read-only service token. Named operator identity, credential lifecycle and durable access-attempt auditing remain open.
+
+### Blocked / not verified
+
+- Render command-center DNS/HTTPS fetch could not reach the hostname. TLS, HTTP and live authentication are therefore unverified; no authenticated request or secret access occurred.
+- The latest live command-center deployment is still 2026-11-07 core commit 8a67c823292901305cad670a60c2f24f0a047267, not the current core main or PR #19 head. Auto-deploy is off.
+- Render has no managed PostgreSQL instance. The Neon project has 10/10 archived branches, idle endpoints, passwordless endpoint access, public connections not blocked, no automatic snapshot schedule and only a 2026-11-07 manual snapshot. No active authorized production database or independent current restore path is verified.
+- The existing Studio Render service still has auto-deploy enabled; PR #13 remains draft and must not be merged/deployed until that guard is disabled and independently verified.
+- Provider compatibility remains mock-only/unverified for live OpenAI, Anthropic and a third provider. No paid or unapproved provider calls were made.
+
+### Preservation and cost
+
+- Created a rollback branch at the pre-run Studio head before editing existing documentation.
+- Added one audit document and appended this log. No paths were removed; no application, PWA, IndexedDB, archive, user record, database, secret, deployment or integration was changed.
+- No dependency, infrastructure, paid service, trial, subscription or API credit was added or consumed. GitHub Actions account billing and exact host quota usage remain unverified.
+
+### Next
+
+Implement and test per-person operator credentials with scoped authorization, rotation/revocation semantics and append-only SQLite/PostgreSQL access-attempt records. Keep the live database and hosted services untouched until the active database, backup/restore path and endpoint/auth handshake are independently verified.

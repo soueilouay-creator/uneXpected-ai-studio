@@ -455,3 +455,21 @@ No package or infrastructure was added, no paid plan or trial was started, and n
 ### Next
 
 Review and close the core schema-version-7 startup-guard gap, then design a human-approved, idempotent reconciliation procedure for interrupted workflow stages. Keep the populated hosted database read-only until a current backup/export and independent restore/read-back are verified.
+
+
+## Latest status — 2026-12-01: hosted environment audit
+
+**Current phase:** Phase 5 security/hosted integration prerequisites, with release preservation still active.  
+**Latest audit:** [RUN16_HOSTED_ENVIRONMENT_AUDIT.md](./RUN16_HOSTED_ENVIRONMENT_AUDIT.md).  
+**Studio PR:** [#13](https://github.com/soueilouay-creator/uneXpected-ai-studio/pull/13), draft.  
+**Core recovery PR:** [#19](https://github.com/soueilouay-creator/uneXxxx/pull/19), draft.
+
+- Studio exact-head CI remains green: 40/40 Node tests, 1/1 real Chromium IndexedDB round-trip, Docker build and syntax checks; TAAFT 3/3.
+- Core PR #19 exact-head CI is green: 463 passed / 3 skipped, PostgreSQL 17 release proof 18/18, renderer E2E and source inventory checks. The read-only recovery-inspection route is not deployed and still uses a shared read-only service credential.
+- Hosted command-center deployment remains on 2026-11-07 core commit 8a67c823292901305cad670a60c2f24f0a047267; DNS/TLS/live HTTP/auth could not be verified from the available network. Auto-deploy remains off.
+- Render has no managed PostgreSQL instance. Neon project unexpected-v8-unified remains unavailable for production use: 10 branches archived, endpoints idle, passwordless access enabled, public connections not blocked, no automatic snapshot schedule and only an older manual snapshot. No independent current production restore is verified.
+- The existing Studio Render service still has auto-deploy enabled. Keep PR #13 draft; do not merge/deploy until the production guard is safely disabled and independently verified.
+- Named operator identity, credential rotation/revocation and durable access-attempt auditing remain incomplete. Live OpenAI, Anthropic and third-provider compatibility, MCP security, observability/evaluation, sandbox and final release/rollback gates also remain open.
+- No user data, production settings, database rows, secrets, provider APIs or deployments were changed. No paid service, dependency or API credit was added.
+
+**Next increment:** implement named operator credentials and append-only access auditing in the SQLite/PostgreSQL adapters, with deterministic tests for valid, invalid, expired and revoked credentials and fail-closed audit persistence.

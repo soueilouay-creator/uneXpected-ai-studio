@@ -771,3 +771,11 @@ Review the core schema-version-7 startup guard PR and define an explicit, human-
 ### Next
 
 Implement and test per-person operator credentials with scoped authorization, rotation/revocation semantics and append-only SQLite/PostgreSQL access-attempt records. Keep the live database and hosted services untouched until the active database, backup/restore path and endpoint/auth handshake are independently verified.
+
+
+### Final documentation-head CI — 2026-12-01
+
+- Final Studio documentation head: b244c949c3f3ee0c54940f9d76b997abecc5668f.
+- Mobile integration [46563891633](https://github.com/soueilouay-creator/uneXpected-ai-studio/actions/runs/46563891633): **40/40 Node tests + 1/1 real Chromium IndexedDB test**, syntax checks and Docker image build passed.
+- TAAFT [46563891283](https://github.com/soueilouay-creator/uneXpected-ai-studio/actions/runs/46563891283): **3/3 passed**.
+- Final comparison against main: **107 ahead / 0 behind, 30 changed paths, 0 removed paths**. PR #13 remains draft; no merge/deploy.

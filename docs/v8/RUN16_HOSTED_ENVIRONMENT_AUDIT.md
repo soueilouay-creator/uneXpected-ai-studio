@@ -49,3 +49,13 @@
 4. Continue MCP security, observability/evaluation, sandbox isolation and release-preservation checks only on disposable fixtures and feature branches.
 
 **Release decision:** Not ready. No merge, production deployment, database migration, credential change or provider request was performed.
+
+
+## Final documentation-head verification — 2026-12-01
+
+The documentation update produced Studio branch head b244c949c3f3ee0c54940f9d76b997abecc5668f. GitHub Actions ran on that exact SHA:
+
+- [Mobile integration run 46563891633](https://github.com/soueilouay-creator/uneXpected-ai-studio/actions/runs/46563891633): completed successfully; **40/40 Node tests**, **1/1 real Chromium IndexedDB test**, syntax checks and Docker image build all passed.
+- [TAAFT run 46563891283](https://github.com/soueilouay-creator/uneXpected-ai-studio/actions/runs/46563891283): completed successfully; **3/3 tests passed**.
+- Final comparison against main: **107 commits ahead / 0 behind**, 30 changed paths, **0 removed paths**.
+- PR #13 remains open and draft. No merge or deployment was attempted.

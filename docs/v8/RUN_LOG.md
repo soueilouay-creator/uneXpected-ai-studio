@@ -779,3 +779,15 @@ Implement and test per-person operator credentials with scoped authorization, ro
 - Mobile integration [46563891633](https://github.com/soueilouay-creator/uneXpected-ai-studio/actions/runs/46563891633): **40/40 Node tests + 1/1 real Chromium IndexedDB test**, syntax checks and Docker image build passed.
 - TAAFT [46563891283](https://github.com/soueilouay-creator/uneXpected-ai-studio/actions/runs/46563891283): **3/3 passed**.
 - Final comparison against main: **107 ahead / 0 behind, 30 changed paths, 0 removed paths**. PR #13 remains draft; no merge/deploy.
+
+
+### Run 17 — canonical repository evidence reconciliation — 2026-12-03
+
+- Inspected current `main` and `upgrade/v8-foundation`; current compare: 110 commits ahead / 0 behind, 30 changed paths in compare response.
+- Created rollback branch `backup/v8-foundation-pre-run17-reconciliation-20261203` before documentation edits.
+- Added `docs/v8/RUN17_EVIDENCE_RECONCILIATION.md` (commit `5204b196c8707f0b0b14a64ce9065ccce14de9b0`).
+- Rechecked prior Run 21 claims: `docs/v8/OPERATOR_IDENTITY_AND_AUDIT.md` and `migrations/009_operator_identity_access_audit.sql` are absent (404); repository search found no operator_identity / access_attempt implementation. Existing status/log continue to mark this work incomplete.
+- Consequently, the prior report's claimed operator implementation, migration and 471/26 test evidence are not accepted as verified for this canonical Studio repository. Separate core-repository provenance must be inspected.
+- No source or user data changed; no CI, deployment, provider call, dependency or paid resource was triggered. No new tests are claimed.
+- Blockers remain: active authorized PostgreSQL and independent restore; live hosted DNS/TLS/auth; operator identity and durable access audit; authorized live provider compatibility; MCP security; observability/evaluation; sandbox; final release/rollback audit.
+- Next: inspect `soueilouay-creator/uneXxxx` current V8 implementation and establish whether/how its operator layer can be integrated safely with this Studio repository.

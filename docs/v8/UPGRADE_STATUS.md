@@ -490,3 +490,12 @@ The previous conversation report described an operator identity implementation a
 See [RUN17_EVIDENCE_RECONCILIATION.md](./RUN17_EVIDENCE_RECONCILIATION.md). Do not expose or depend on per-person operator provisioning through the Studio HTTP/MCP surface until implementation, tests, trusted bootstrap, and audit durability are verified in the actual owning repository and integration boundary.
 
 No application source, user data, database, deployment, credentials or integrations were changed in Run 17. The run was documentation-only; no CI or new tests were run.
+
+
+## Run 17 — operator identity provenance and integration boundary
+
+The operator identity implementation is verified in the separate Python core repository `soueilouay-creator/uneXxxx`, branch `upgrade/v8-recovery-inspection-20261126`, not in this Studio repository. Its internal service, additive PostgreSQL migration, deterministic tests and documentation were inspected. Core CI run [46799817267](https://github.com/soueilouay-creator/uneXxxx/actions/runs/46799817267) completed successfully.
+
+The core documentation explicitly states that the service is not wired into HTTP, MCP, Studio UI or shared-token authentication, and that provisioning methods are trusted internal primitives rather than a completed operator login system. Therefore Studio operator authentication/integration remains **blocked pending trusted bootstrap, operator-management authorization, scoped service identity, live hosted endpoint/database recovery and end-to-end contract tests**.
+
+See [CORE_OPERATOR_INTEGRATION_CONTRACT.md](./CORE_OPERATOR_INTEGRATION_CONTRACT.md) and [RUN17_EVIDENCE_RECONCILIATION.md](./RUN17_EVIDENCE_RECONCILIATION.md). No Studio source or user data changed; this run added documentation only.

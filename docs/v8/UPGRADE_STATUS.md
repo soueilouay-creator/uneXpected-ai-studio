@@ -481,3 +481,12 @@ Review and close the core schema-version-7 startup-guard gap, then design a huma
 - Mobile CI [46563891633](https://github.com/soueilouay-creator/uneXpected-ai-studio/actions/runs/46563891633): 40/40 Node tests, 1/1 Chromium IndexedDB round-trip, syntax and Docker build passed.
 - TAAFT CI [46563891283](https://github.com/soueilouay-creator/uneXpected-ai-studio/actions/runs/46563891283): 3/3 passed.
 - Compare main...upgrade/v8-foundation: 107 ahead / 0 behind, 30 changed paths, 0 removed paths. PR #13 remains draft and no deployment was triggered.
+
+
+## Run 17 evidence correction — 2026-12-03
+
+The previous conversation report described an operator identity implementation and PostgreSQL migration 009. A fresh inspection of this canonical Studio branch did not find the claimed source/documentation paths or matching code-search results. Existing V8 status and run-log entries also continue to list operator identity and access auditing as incomplete. The claimed implementation and its reported test counts are therefore not accepted as verified for this repository.
+
+See [RUN17_EVIDENCE_RECONCILIATION.md](./RUN17_EVIDENCE_RECONCILIATION.md). Do not expose or depend on per-person operator provisioning through the Studio HTTP/MCP surface until implementation, tests, trusted bootstrap, and audit durability are verified in the actual owning repository and integration boundary.
+
+No application source, user data, database, deployment, credentials or integrations were changed in Run 17. The run was documentation-only; no CI or new tests were run.

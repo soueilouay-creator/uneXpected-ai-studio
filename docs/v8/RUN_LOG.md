@@ -791,3 +791,15 @@ Implement and test per-person operator credentials with scoped authorization, ro
 - No source or user data changed; no CI, deployment, provider call, dependency or paid resource was triggered. No new tests are claimed.
 - Blockers remain: active authorized PostgreSQL and independent restore; live hosted DNS/TLS/auth; operator identity and durable access audit; authorized live provider compatibility; MCP security; observability/evaluation; sandbox; final release/rollback audit.
 - Next: inspect `soueilouay-creator/uneXxxx` current V8 implementation and establish whether/how its operator layer can be integrated safely with this Studio repository.
+
+
+### Run 17 follow-up — cross-repository operator provenance — 2026-12-03
+
+- Inspected `soueilouay-creator/uneXxxx` branch `upgrade/v8-recovery-inspection-20261126` after the Studio repository audit showed the operator implementation was absent locally.
+- Verified core files: `unexpected_runtime/operator_identity.py`, `migrations/009_operator_identity_access_audit.sql`, `tests/test_operator_identity.py`, and `docs/v8/OPERATOR_IDENTITY_AND_AUDIT.md`.
+- Core documentation confirms this is an internal storage/service foundation, not an operator login system; it is not wired to `http_api.py`, MCP, Studio UI or shared-token auth. Provisioning methods are not safe to expose until trusted bootstrap and operator:manage authorization exist.
+- GitHub Actions run [46799817267](https://github.com/soueilouay-creator/uneXxxx/actions/runs/46799817267) for the claimed core commit completed successfully. Exact test counts were not independently retrieved in this run and are not restated as verified.
+- Added `docs/v8/CORE_OPERATOR_INTEGRATION_CONTRACT.md` to the Studio branch (commit `56c144453fd4f829eb37de33bf8cbe4485a8f40e`). This defines the core-owned identity boundary and rejects direct Studio exposure pending trusted bootstrap, service identity, live endpoint/database recovery and end-to-end security tests.
+- No code, credentials, endpoints, database, PWA, IndexedDB, production settings or deployments changed. Documentation-only; no CI triggered, no dependencies/costs/API credits.
+- Rollback branch created earlier this run: `backup/v8-foundation-pre-run17-reconciliation-20261203`.
+- Next: inspect core HTTP/MCP auth boundary and current CI job evidence; then add a deterministic, non-production contract test for Studio-to-core authorization only after the existing transport and auth mechanism are verified.

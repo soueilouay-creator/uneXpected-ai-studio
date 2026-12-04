@@ -803,3 +803,16 @@ Implement and test per-person operator credentials with scoped authorization, ro
 - No code, credentials, endpoints, database, PWA, IndexedDB, production settings or deployments changed. Documentation-only; no CI triggered, no dependencies/costs/API credits.
 - Rollback branch created earlier this run: `backup/v8-foundation-pre-run17-reconciliation-20261203`.
 - Next: inspect core HTTP/MCP auth boundary and current CI job evidence; then add a deterministic, non-production contract test for Studio-to-core authorization only after the existing transport and auth mechanism are verified.
+
+
+### Run 18 — operator authorization boundary review — 2026-12-04
+
+- Rechecked canonical Studio repository: default branch is `main` at the current repository metadata; V8 work remains on `upgrade/v8-foundation`. Current V8 head before this increment: `16478fda7e9322c04d330e32d79d521a90e65894`. Existing draft PR #13 remains open; no duplicate branch or PR created.
+- Created rollback branch `backup/v8-foundation-pre-run18-auth-boundary-20261204` at the pre-edit V8 head.
+- Inspected core `unexpected_runtime/operator_identity.py`: `_actor()` verifies only that a supplied actor exists and is active; it does not enforce an operator-management scope. Provisioning methods can accept no actor for trusted bootstrap use. Core documentation explicitly calls actor_operator_id audit attribution, not authorization.
+- Inspected core `unexpected_runtime/http_api.py`: runtime and /mcp dispatch still use shared bearer-token authorization; no per-person identity resolution is wired into these paths.
+- Inspected core `unexpected_runtime/mcp_gateway.py`: tool permissions are governed separately by agent/capability policy; this does not authenticate a human operator or authorize operator provisioning.
+- Added `docs/v8/RUN18_OPERATOR_AUTHORIZATION_BOUNDARY.md` (commit `b7252f3bd6365287492448d03066982e48f5d67a`) documenting the boundary, privilege-escalation risk if provisioning were exposed, and required tests/controls.
+- Updated this run log additively. No application code, user data, credentials, database, UI/PWA, IndexedDB, hosted configuration, deployment, MCP allowlist or provider settings changed. No new tests or CI were run. No dependencies, paid infrastructure, provider calls or generation credits were used; GitHub Actions account billing remains unverified.
+- Blockers: trusted bootstrap, authenticated actor context, operator:manage enforcement, scoped service identity, live hosted DNS/TLS/authentication, active authorized PostgreSQL and independent backup/restore, authorized provider compatibility, complete MCP security, observability/evaluation, sandbox and release/rollback audit.
+- Next: implement the authenticated actor context and explicit operator-management scope in the core repository with deterministic negative tests, preserving trusted bootstrap as a separately gated internal operation. Do not wire Studio routes until that core gate passes.

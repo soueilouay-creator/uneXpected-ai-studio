@@ -1,0 +1,40 @@
+- Consequently, the prior report's claimed operator implementation, migration and 471/26 test evidence are not accepted as verified for this canonical Studio repository. Separate core-repository provenance must be inspected.
+- No source or user data changed; no CI, deployment, provider call, dependency or paid resource was triggered. No new tests are claimed.
+- Blockers remain: active authorized PostgreSQL and independent restore; live hosted DNS/TLS/auth; operator identity and durable access audit; authorized live provider compatibility; MCP security; observability/evaluation; sandbox; final release/rollback audit.
+- Next: inspect `soueilouay-creator/uneXxxx` current V8 implementation and establish whether/how its operator layer can be integrated safely with this Studio repository.
+
+
+### Run 17 follow-up — cross-repository operator provenance — 2026-12-03
+
+- Inspected `soueilouay-creator/uneXxxx` branch `upgrade/v8-recovery-inspection-20261126` after the Studio repository audit showed the operator implementation was absent locally.
+- Verified core files: `unexpected_runtime/operator_identity.py`, `migrations/009_operator_identity_access_audit.sql`, `tests/test_operator_identity.py`, and `docs/v8/OPERATOR_IDENTITY_AND_AUDIT.md`.
+- Core documentation confirms this is an internal storage/service foundation, not an operator login system; it is not wired to `http_api.py`, MCP, Studio UI or shared-token auth. Provisioning methods are not safe to expose until trusted bootstrap and operator:manage authorization exist.
+- GitHub Actions run [46799817267](https://github.com/soueilouay-creator/uneXxxx/actions/runs/46799817267) for the claimed core commit completed successfully. Exact test counts were not independently retrieved in this run and are not restated as verified.
+- Added `docs/v8/CORE_OPERATOR_INTEGRATION_CONTRACT.md` to the Studio branch (commit `56c144453fd4f829eb37de33bf8cbe4485a8f40e`). This defines the core-owned identity boundary and rejects direct Studio exposure pending trusted bootstrap, service identity, live endpoint/database recovery and end-to-end security tests.
+- No code, credentials, endpoints, database, PWA, IndexedDB, production settings or deployments changed. Documentation-only; no CI triggered, no dependencies/costs/API credits.
+- Rollback branch created earlier this run: `backup/v8-foundation-pre-run17-reconciliation-20261203`.
+- Next: inspect core HTTP/MCP auth boundary and current CI job evidence; then add a deterministic, non-production contract test for Studio-to-core authorization only after the existing transport and auth mechanism are verified.
+
+
+### Run 18 — operator authorization boundary review — 2026-12-04
+
+- Rechecked canonical Studio repository: default branch is `main` at the current repository metadata; V8 work remains on `upgrade/v8-foundation`. Current V8 head before this increment: `16478fda7e9322c04d330e32d79d521a90e65894`. Existing draft PR #13 remains open; no duplicate branch or PR created.
+- Created rollback branch `backup/v8-foundation-pre-run18-auth-boundary-20261204` at the pre-edit V8 head.
+- Inspected core `unexpected_runtime/operator_identity.py`: `_actor()` verifies only that a supplied actor exists and is active; it does not enforce an operator-management scope. Provisioning methods can accept no actor for trusted bootstrap use. Core documentation explicitly calls actor_operator_id audit attribution, not authorization.
+- Inspected core `unexpected_runtime/http_api.py`: runtime and /mcp dispatch still use shared bearer-token authorization; no per-person identity resolution is wired into these paths.
+- Inspected core `unexpected_runtime/mcp_gateway.py`: tool permissions are governed separately by agent/capability policy; this does not authenticate a human operator or authorize operator provisioning.
+- Added `docs/v8/RUN18_OPERATOR_AUTHORIZATION_BOUNDARY.md` (commit `b7252f3bd6365287492448d03066982e48f5d67a`) documenting the boundary, privilege-escalation risk if provisioning were exposed, and required tests/controls.
+- Updated this run log additively. No application code, user data, credentials, database, UI/PWA, IndexedDB, hosted configuration, deployment, MCP allowlist or provider settings changed. No new tests or CI were run. No dependencies, paid infrastructure, provider calls or generation credits were used; GitHub Actions account billing remains unverified.
+- Blockers: trusted bootstrap, authenticated actor context, operator:manage enforcement, scoped service identity, live hosted DNS/TLS/authentication, active authorized PostgreSQL and independent backup/restore, authorized provider compatibility, complete MCP security, observability/evaluation, sandbox and release/rollback audit.
+- Next: implement the authenticated actor context and explicit operator-management scope in the core repository with deterministic negative tests, preserving trusted bootstrap as a separately gated internal operation. Do not wire Studio routes until that core gate passes.
+
+### Run 19 — operator authorization remediation specification — 2026-12-05
+
+- Rechecked the Studio V8 branch against `main`: `upgrade/v8-foundation` is 118 commits ahead and 0 behind; merge base/default-branch HEAD is `6f5bc823e1ffd9284abae7dbbb6c1dae97ebf90b`. The branch search returned the existing V8 branch; no duplicate branch was created.
+- Re-inspected the core operator service and tests at `uneXxxx/upgrade/v8-recovery-inspection-20261126`. Confirmed `_actor()` checks only active status; create/issue/rotate/revoke/status methods accept an optional actor ID, and omission bypasses that check. Existing `authorize()` validates credential status and required scope but is not called as an authenticated actor context by those administrative methods.
+- Added `docs/v8/RUN19_OPERATOR_AUTH_REMEDIATION_SPEC.md` to the Studio V8 branch in commit `4026fe1285759f6d65cbeff9753e954633f07537`. It defines a non-forgeable authenticated-actor context, service-boundary `operator:manage` enforcement, private one-time bootstrap, transaction-bound audit, compatibility and deterministic negative-test matrix.
+- No core source code was changed; no security fix is claimed. No tests or CI were triggered by this documentation-only increment.
+- Preservation: no removals, no database/schema writes, no secrets, no PWA/IndexedDB or user-data changes, no deployment or production setting changes. Existing shared-token routes and MCP allowlist were untouched.
+- Costs: zero new packages/infrastructure; no provider calls or billable generation. GitHub Actions account-level billing remains unverified.
+- Blockers remain: core authorization implementation and tests; hosted DNS/TLS/auth; active authorized PostgreSQL and verified backup/restore; provider compatibility tests; MCP security; observability/evaluation; sandbox; full regression and rollback audit.
+- Next: implement actor-context authorization on a dedicated core feature branch, with tests proving forged actor IDs and active-but-unprivileged operators cannot administer identities. Keep Studio integration blocked until those tests pass.

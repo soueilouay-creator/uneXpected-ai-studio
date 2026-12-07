@@ -49,3 +49,17 @@
 - Added this evidence record only. No Studio application code, core code, database, PWA/IndexedDB data, provider secrets, hosted configuration, deployment, MCP allowlist or user records changed. No provider API calls or new dependencies/infrastructure. GitHub Actions account-level billing remains unavailable for inspection.
 - Current blockers: core operator provisioning still needs a trusted authenticated-actor boundary and operator:manage enforcement; Studio auto-deploy remains enabled; hosted V8 TLS/auth and an active authorized database with independently verified backup/restore are not established; provider compatibility, MCP security, observability/evaluation, sandbox and full release audit remain open.
 - Next: inspect the exact-head operator identity code and implement authenticated actor-context enforcement with negative tests in the core feature branch; keep Studio integration blocked until that boundary passes.
+
+
+### Run 21 — 2026-12-07 — operator authorization service-boundary audit
+
+- Rechecked canonical Studio repository: default branch `main`; V8 branch `upgrade/v8-foundation`; draft PR #13 remains open. Pre-run V8 head: `d00e13795bb70288d89fe9299b108c363620b2cd`.
+- Created rollback branch `backup/v8-foundation-pre-run21-operator-audit-20261207` at the pre-run head.
+- Rechecked core repository `soueilouay-creator/uneXxxx`, default branch `main`, and current open draft PR #19. PR #19 is specifically read-only recovery inspection, not a completed operator-login/authorization feature.
+- Inspected core `unexpected_runtime/operator_identity.py`, `tests/test_operator_identity.py`, `docs/v8/OPERATOR_IDENTITY_AND_AUDIT.md` and `unexpected_runtime/http_api.py`. Confirmed administrative service methods accept an optional actor ID; `_actor()` only checks active status and accepts omission; no service-boundary `operator:manage` enforcement exists; `authorize()` is not required by those administrative methods; HTTP continues to use shared bearer-token checks without resolving an authenticated human actor.
+- Added `docs/v8/RUN21_OPERATOR_AUTHORIZATION_AUDIT.md` (commit `e22814d5a85c74de4b55c1120286eba42d0d2f01`) with exact findings, a non-forgeable capability design, bootstrap constraints and deterministic negative/positive acceptance tests.
+- No core source code or tests were changed. No security remediation is claimed. No tests or CI were run for this documentation-only increment.
+- Preservation: no files deleted; no schema/data mutation; no PWA/IndexedDB, memories, settings, backups, provider secrets, TAAFT allowlist, hosted configuration or deployment changed.
+- Costs: no dependencies, infrastructure, provider API calls or billable generation credits. GitHub Actions account-level billing remains unverified.
+- Blockers: core actor-context and `operator:manage` enforcement; private trusted bootstrap; HTTP/MCP identity integration; hosted DNS/TLS/auth and active authorized PostgreSQL with independent backup/restore; provider compatibility; MCP security; observability/evaluation; sandbox; full regression and rollback audit.
+- Next: implement authenticated-actor capability and service-boundary authorization with forged-ID/omitted-actor/underprivileged-operator negative tests on a dedicated core feature branch. Keep Studio integration blocked until exact-head tests pass.

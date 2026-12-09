@@ -75,3 +75,16 @@
 - No tests or CI were run. No application code, user data, PWA/IndexedDB, database, credentials, provider settings, TAAFT allowlist, hosted configuration or deployment changed. No dependencies, infrastructure, provider calls or billable generation credits used. GitHub Actions account billing remains unverified.
 - Blockers: authenticated actor capability and service-boundary `operator:manage`; trusted one-time bootstrap; HTTP/MCP identity wiring; hosted endpoint and PostgreSQL backup/restore; provider compatibility; complete MCP security; observability/evaluation; sandbox; full regression and release/rollback audit.
 - Next: implement the authenticated capability and negative tests in a dedicated core feature branch, then run its focused test module and PostgreSQL parity CI before considering any Studio adapter.
+
+
+### Run 23 — 2026-12-09 — privileged operator service-surface inventory
+
+- Rechecked Studio default branch `main`, feature branch `upgrade/v8-foundation`, PR #13 (open, draft, unmerged), and compare against main: 125 commits ahead / 0 behind; 35 file entries, none marked removed.
+- Pre-run head: `164de1946a39b0bbb861bbba649ecf78fa7e85f5`. Created rollback branch `backup/v8-foundation-pre-run23-auth-surface-20261209` at that exact commit before changing the existing run log.
+- Re-inspected core `unexpected_runtime/operator_identity.py`, `unexpected_runtime/http_api.py`, and the existing draft core PR #19.
+- Enumerated all five privileged lifecycle methods: `create_operator`, `issue_credential`, `rotate_credential`, `revoke_credential`, and `set_operator_status`. All accept optional `actor_operator_id`, call the active-operator guard and append audit; none enforce `operator:manage`. The guard accepts omission and treats a supplied active operator ID as attribution only, not proof of authenticated identity.
+- Confirmed the inspected HTTP API has no reference to the operator identity service or its lifecycle methods. Keep this service unexposed until a verified actor context is enforced in the service layer.
+- Added `docs/v8/RUN23_PRIVILEGED_OPERATOR_SURFACE.md` with the method inventory, HTTP boundary, remediation sequence and acceptance tests.
+- No core code/tests, schema, Studio application code, user data, PWA/IndexedDB, credentials, hosted configuration, TAAFT allowlist or deployment changed. No tests/CI run for this docs-only increment; no CI success is claimed.
+- No new dependencies, infrastructure, provider requests or billable generation. GitHub Actions account-level billing remains unverified.
+- Next: implement authenticated actor-context and `operator:manage` enforcement in a dedicated core feature branch; run SQLite and PostgreSQL parity tests before any Studio integration.

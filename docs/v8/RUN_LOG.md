@@ -88,3 +88,16 @@
 - No core code/tests, schema, Studio application code, user data, PWA/IndexedDB, credentials, hosted configuration, TAAFT allowlist or deployment changed. No tests/CI run for this docs-only increment; no CI success is claimed.
 - No new dependencies, infrastructure, provider requests or billable generation. GitHub Actions account-level billing remains unverified.
 - Next: implement authenticated actor-context and `operator:manage` enforcement in a dedicated core feature branch; run SQLite and PostgreSQL parity tests before any Studio integration.
+
+
+### Run 25 — 2026-12-11 — operator identity boundary reinspection
+
+- Rechecked live repository metadata: Studio default branch `main`; V8 branch `upgrade/v8-foundation`; PR #13 remains open, draft and unmerged. Pre-run Studio head was `f0d6a9caada7de70d32c82cfff498d9e0b06f1ad`.
+- Created rollback branch `backup/v8-foundation-pre-run25-identity-review-20261211` at that exact pre-run head.
+- Rechecked core repository `soueilouay-creator/uneXxxx`, default branch `main`, and open draft PR #19 at `f99968df5df4e942c548e9bc5219e18ea791fea4`.
+- Re-inspected core `unexpected_runtime/operator_identity.py`, `unexpected_runtime/http_api.py`, and `docs/v8/OPERATOR_IDENTITY_AND_AUDIT.md`. Confirmed the identity service is a credential/audit foundation, but `_actor()` accepts omitted actor IDs and otherwise checks only active status; lifecycle methods still accept optional caller-supplied actor IDs. The service documentation explicitly says this is not human login and not wired to HTTP/MCP.
+- Added `docs/v8/RUN25_OPERATOR_IDENTITY_BOUNDARY_REINSPECTION.md` (commit `57575cdeca7fdef61755540ac7aa0f0c901a384d`) with the evidence, safe non-exposure decision and exact acceptance requirements for remediation.
+- No application/core source, tests, schema, database, user data, IndexedDB, memories, settings, backups, credentials, TAAFT allowlist, hosted settings or deployment changed. No tests were run; this is a read-only security reinspection plus documentation, not a security fix.
+- No packages, infrastructure or provider API calls. New spend: $0; GitHub Actions account-level billing remains unverified.
+- Blockers remain: non-forgeable authenticated actor context and mandatory service-boundary `operator:manage`; private bootstrap; HTTP/MCP identity; hosted auth/TLS/PostgreSQL backup proof; provider compatibility; MCP security; observability/evaluation; sandbox; complete regression/security/license audit and release/rollback proof.
+- Next: implement the actor capability and fail-closed negative tests in the core repository before any Studio integration. Keep PR #13 draft and do not merge/deploy until the production Auto-Deploy setting is independently verified safe.

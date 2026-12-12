@@ -101,3 +101,15 @@
 - No packages, infrastructure or provider API calls. New spend: $0; GitHub Actions account-level billing remains unverified.
 - Blockers remain: non-forgeable authenticated actor context and mandatory service-boundary `operator:manage`; private bootstrap; HTTP/MCP identity; hosted auth/TLS/PostgreSQL backup proof; provider compatibility; MCP security; observability/evaluation; sandbox; complete regression/security/license audit and release/rollback proof.
 - Next: implement the actor capability and fail-closed negative tests in the core repository before any Studio integration. Keep PR #13 draft and do not merge/deploy until the production Auto-Deploy setting is independently verified safe.
+
+
+### Run 26 — 2026-12-12 — exact-head CI reconciliation
+
+- Rechecked Studio default branch `main`, V8 branch `upgrade/v8-foundation`, PR #13 (open/draft/unmerged), and exact PR head `22b4c4d3389a51638e1d2d6ebc2420aba51be5c4`. Compare against main: 130 commits ahead / 0 behind; 35 changed paths, all added or modified, no removed paths.
+- Created rollback branch `backup/v8-foundation-pre-run26-ci-status-20261212` at the exact pre-run PR head.
+- Exact-head Studio push and PR workflows both completed successfully: mobile integration runs 48695537800 and 48695542261; TAAFT runs 48695537725 and 48695542275. Mobile job steps confirm archive/mobile asset restoration, syntax, authenticated gateway HTTP tests, real Chromium IndexedDB backup/restore and Docker image build. TAAFT job steps confirm syntax and integration tests. The jobs response did not expose numeric test counts; none are claimed.
+- Rechecked core PR #19 exact head `f99968df5df4e942c548e9bc5219e18ea791fea4`; workflow run 46799817267 completed successfully. This does not close the documented operator authorization gap: the service still lacks a non-forgeable authenticated actor context and mandatory `operator:manage` at the service boundary, and it is not wired to HTTP/MCP.
+- Added `docs/v8/RUN26_EXACT_HEAD_CI_RECONCILIATION.md` (commit `5e5c7b1af82563da0e0a02ee90f2040e6fe3f49d`) and appended this entry. No application source, core source, tests, schemas, databases, user data, PWA/IndexedDB, memories, settings, backups, secrets, TAAFT configuration, hosted settings or deployments changed.
+- No new dependency, infrastructure, provider request or billable generation. New spend: $0; GitHub Actions account-level billing remains unverified.
+- Blockers remain: authenticated actor capability and `operator:manage`; private bootstrap and HTTP/MCP identity; hosted TLS/auth and independent PostgreSQL backup/restore; authorized provider compatibility; MCP security; observability/evaluation; sandbox; complete regression/security/license audit and tested rollback/release candidate. Do not merge/deploy Studio PR #13 while Auto-Deploy safety is unverified.
+- Next: implement fail-closed operator lifecycle authorization in the core feature branch and run focused SQLite/PostgreSQL parity tests before Studio integration.

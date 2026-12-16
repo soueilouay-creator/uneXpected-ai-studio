@@ -151,3 +151,15 @@
 - No data migration, live IndexedDB/browser access, database write, provider call, secret/configuration change, deployment, dependency or infrastructure change. No files deleted. Direct new spend: $0; GitHub Actions account billing remains unverified.
 - Blockers remain: non-forgeable actor capability and mandatory `operator:manage`; trusted bootstrap and HTTP/MCP identity; hosted TLS/auth and independent PostgreSQL backup/restore; authorized provider compatibility; complete MCP security; observability/evaluation; constrained sandbox; full regression/security/license audit and tested rollback/release candidate. Keep PR #13 draft and do not merge/deploy while Render Auto-Deploy safety is unverified.
 - Next: implement fail-closed operator lifecycle authorization in the core feature branch, add omitted/forged/underprivileged actor negative tests, and run SQLite/PostgreSQL parity CI before any Studio integration.
+
+
+### Run 30 — 2026-12-16 — operator lifecycle negative-test audit
+
+- Rechecked live Studio repository default branch `main`, V8 feature branch `upgrade/v8-foundation`, and draft PR #13 (open/unmerged). Exact pre-run head: `6ef1eaf7f468330d440b95f4bc9a24d491daadf5`.
+- Created rollback branch `backup/v8-foundation-pre-run30-operator-negative-test-audit-20261216` at the exact pre-run head.
+- Re-inspected core PR #19 (still open/unmerged), `unexpected_runtime/operator_identity.py`, and `tests/test_operator_identity.py` on `upgrade/v8-recovery-inspection-20261126`. Confirmed `_actor()` accepts missing actor identity and only checks active status for a supplied ID; all five privileged lifecycle methods accept optional actor IDs and rely on that guard. Existing tests exercise lifecycle calls without authenticated actor context, so omitted/forged/under-scoped actor denial is not established.
+- Added `docs/v8/RUN30_OPERATOR_LIFECYCLE_NEGATIVE_TEST_AUDIT.md` (commit `4e7ff394b9ba0c2eef962f785492f7a7f63fce6f`) with the source/test evidence, explicit non-exposure decision and required SQLite/PostgreSQL acceptance matrix.
+- No core or Studio application source, tests, schema, dependencies, databases, user data, IndexedDB, memories, settings, backups, secrets, TAAFT configuration, hosted settings or deployments changed. No files deleted. No tests were run for this documentation-only increment.
+- Direct new spend: $0; no provider calls, paid infrastructure or dependencies. GitHub Actions account-level billing remains unverified.
+- Blockers remain: non-forgeable authenticated actor capability and mandatory `operator:manage`; trusted bootstrap; HTTP/MCP identity wiring; hosted TLS/auth and independent PostgreSQL backup/restore; authorized provider compatibility; full MCP security; observability/evaluation; constrained sandbox; full regression, dependency/license/security audit and tested rollback/release candidate.
+- Next: implement the fail-closed actor capability and negative tests in the core feature branch; run SQLite and PostgreSQL 16/17 parity before any Studio integration. Keep PR #13 draft and do not merge/deploy while Render Auto-Deploy safety and remaining release gates are unverified.

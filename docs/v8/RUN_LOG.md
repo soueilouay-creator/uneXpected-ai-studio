@@ -188,3 +188,15 @@
 - No dependencies, infrastructure, provider calls or billable generation. Direct new spend: $0; GitHub Actions account-level billing remains unverified.
 - Blockers remain: authenticated actor capability and mandatory `operator:manage`; trusted bootstrap and HTTP/MCP identity; hosted TLS/auth and independently verified PostgreSQL backup/restore; authorized provider compatibility; MCP security; observability/evaluation; constrained sandbox; full regression/license/security audit and tested rollback/release candidate. Render Auto-Deploy safety remains unverified; keep PR #13 draft and do not merge/deploy.
 - Next: implement fail-closed actor-context authorization in the core repository with omitted/forged/revoked/under-scoped negative tests and SQLite/PostgreSQL parity before Studio integration.
+
+
+### Run 37 — 2026-12-24 — agent and durable-workflow framework selection
+
+- Rechecked Studio repository metadata: default branch `main`; V8 feature branch `upgrade/v8-foundation`; PR #13 remains open, draft and unmerged. Pre-run head was `148c963b1a91b112c01dcd11ea89fcf97b0cd80b`.
+- Created rollback branch `backup/v8-foundation-pre-run37-runtime-framework-decision-20261224` at that exact pre-run head before writing.
+- Reviewed current official Mastra repository/license guidance, `@mastra/core` package metadata (1.91.0), Node runtime requirements and DBOS Transact TypeScript repository/package metadata, MIT license and PostgreSQL integration requirements.
+- Added `docs/v8/RUN37_RUNTIME_FRAMEWORK_SELECTION.md` (commit `5a66ce12173daebb1b872ed98aed0e7f89f52ed1`). Decision: do not install Mastra or DBOS TS now. The existing Python V8 Coordinator remains the single agent runtime; its PostgreSQL task/checkpoint/approval/idempotency store remains authoritative. Mastra would create a second agent lifecycle; DBOS TS would create a second durable workflow ledger in the Node facade without resolving the existing Python in-flight recovery and operator-auth defects.
+- No dependencies, lockfiles, application source, schemas, databases, user data, IndexedDB, memories, settings, backups, secrets, TAAFT allowlist, hosted settings or deployments changed. No files deleted. No tests/build run because this was a documentation/architecture decision increment.
+- No provider calls or billable generation. Direct new spend: $0; GitHub Actions account-level billing remains unverified.
+- Blockers remain: fail-closed authenticated operator capability and mandatory `operator:manage`; negative lifecycle tests and SQLite/PostgreSQL parity; trusted HTTP/MCP identity; in-flight workflow recovery and independent PostgreSQL backup/restore; authorized OpenAI/Anthropic/third-provider compatibility; MCP security; observability/evaluation; constrained sandbox; full regression/license/security audit and tested rollback/release candidate. Render Studio Auto-Deploy remains an unresolved deployment guard.
+- Next: implement authenticated actor capability in the owning core repository and prove omitted, forged, revoked and under-scoped actors are rejected at every privileged lifecycle boundary. Keep Studio PR #13 draft and do not deploy.

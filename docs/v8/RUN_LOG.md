@@ -295,3 +295,20 @@ Passing unit and PostgreSQL integration tests for the identity service does **no
 ## Next increment
 
 Implement and test the missing trusted actor boundary in the owning core repository, then prove the denial matrix at each privileged HTTP/MCP lifecycle route before any Studio integration. Keep both PRs draft until the gate is met.
+
+
+# Run 41 — 2026-12-28 — exact-head CI and runtime boundary revalidation
+
+See [RUN41_EXACT_HEAD_CI_AND_RUNTIME_BOUNDARY.md](./RUN41_EXACT_HEAD_CI_AND_RUNTIME_BOUNDARY.md).
+
+- Studio feature head before this documentation update: `2ad386a2192355e24baf3d43162c5a4840a2365a`; main: `6f5bc823e1ffd9284abae7dbbb6c1dae97ebf90b`; compare: 156 ahead / 0 behind, 49 changed paths, no removed paths.
+- Created rollback branch `backup/v8-foundation-pre-run41-log-20261228` from the exact pre-update head.
+- Added `docs/v8/RUN41_EXACT_HEAD_CI_AND_RUNTIME_BOUNDARY.md` (commit `74474a7c655e17575145985d8b63bac3260f3804`).
+- Studio Mobile Integration push run `52045583079`: all job steps passed; 40/40 Node tests and 1/1 real Chromium IndexedDB test passed, 0 failures/skips; Docker image build passed. Chrome 159.0.8154.58.
+- Studio TAAFT push run `52045583107`: all job steps passed; 3/3 tests, 0 failures/skips.
+- Core PR #19 remains draft at `f4232730a90c2a32268e417a650314768c975ad4`. Existing core run `51712930129` has three successful jobs (runtime, renderer E2E, PostgreSQL 17 release proof); Run 40 recorded 471 runtime tests (3 skipped) and 26 PostgreSQL 17 proof tests.
+- Reinspection confirms the read-only recovery route is token-gated and does not authorize reconciliation. Operator identity is not yet a trusted remote actor boundary; no privileged provisioning route was exposed. Preserve the explicit `operator:manage` release gate.
+- Rechecked current Mastra and DBOS upstream documentation. No new dependency/service adopted: keep the existing Python Coordinator and PostgresStateStore as the single runtime/workflow owners under ADR-001.
+- No app code, database, user data, provider secrets, deployment or production settings changed. No files removed. No package/infrastructure/provider spend; direct incremental spend $0, Actions billing unverified.
+- Both PR #13 and PR #19 remain draft/unmerged. Studio Render Auto-Deploy protection, live data backup/restore, provider compatibility, operator authorization, MCP security, observability, sandbox and release rollback remain open.
+- Next: implement and test trusted operator actor/scope enforcement in core's real privileged entry points, or keep those routes disabled until the boundary can be proved.

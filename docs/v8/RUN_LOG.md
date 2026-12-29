@@ -312,3 +312,18 @@ See [RUN41_EXACT_HEAD_CI_AND_RUNTIME_BOUNDARY.md](./RUN41_EXACT_HEAD_CI_AND_RUNT
 - No app code, database, user data, provider secrets, deployment or production settings changed. No files removed. No package/infrastructure/provider spend; direct incremental spend $0, Actions billing unverified.
 - Both PR #13 and PR #19 remain draft/unmerged. Studio Render Auto-Deploy protection, live data backup/restore, provider compatibility, operator authorization, MCP security, observability, sandbox and release rollback remain open.
 - Next: implement and test trusted operator actor/scope enforcement in core's real privileged entry points, or keep those routes disabled until the boundary can be proved.
+
+
+# Run 42 — 2026-12-29 — privileged HTTP/MCP boundary map
+
+See [RUN42_PRIVILEGED_ENTRYPOINT_MAP.md](./RUN42_PRIVILEGED_ENTRYPOINT_MAP.md).
+
+- Rechecked both repositories and current open draft PRs. Studio default branch remains `main`; Studio integration branch remains `upgrade/v8-foundation`, PR #13 open/draft/unmerged. Core repository is `soueilouay-creator/uneXxxx`; core PR #19 remains open/draft/unmerged at the previously recorded head `f4232730a90c2a32268e417a650314768c975ad4`.
+- Inspected core `unexpected_runtime/operator_identity.py`, `unexpected_runtime/http_api.py`, `unexpected_runtime/mcp_server.py`, the operator identity tests and the Run 12 negative-test gate.
+- Confirmed the exact unresolved boundary: optional caller-supplied `actor_operator_id` is not authenticated identity; the shared runtime bearer token does not identify a human operator; lifecycle approval fields accept a caller-supplied `approver`; the read-only recovery inspection route does not authorize writes; remote MCP currently exposes bounded task/sales operations but no operator-management tool.
+- Added `docs/v8/RUN42_PRIVILEGED_ENTRYPOINT_MAP.md` on the existing Studio feature branch. Commit: `39eabe9ed15887c8272ca4042dfa30233e780d31`. Created rollback branch `backup/v8-foundation-pre-run42-security-map-20261229` from pre-change Studio commit `0cd049e430a4b874a52899b89796b782fafc4a9c`.
+- No core source or tests changed. No test/build run in this documentation-and-security-inspection increment. Previous core PR CI run `51712930129` remains the last cited exact-core-head evidence; it does not prove actor authorization at HTTP/MCP entry points.
+- No Studio app code, source archive, PWA, IndexedDB data, memories, settings, backups, TAAFT allowlist, database, secrets or production settings changed. No files deleted.
+- No new dependencies, infrastructure, provider calls or paid generation. Direct incremental spend: $0; GitHub Actions account billing remains unverified.
+- Blocked: trusted actor/session resolution, mandatory `operator:manage`, approval authenticity/action binding, negative tests at every privileged HTTP/MCP boundary, durable recovery/reconciliation, live backup/restore, provider compatibility, observability/evaluation, sandbox, security audit and release/deployment guard.
+- Next: implement the trusted actor boundary in the owning core repository; do not enable operator administration or reconciliation writes until the full denial matrix and exact-head CI pass.

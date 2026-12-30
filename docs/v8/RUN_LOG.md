@@ -327,3 +327,18 @@ See [RUN42_PRIVILEGED_ENTRYPOINT_MAP.md](./RUN42_PRIVILEGED_ENTRYPOINT_MAP.md).
 - No new dependencies, infrastructure, provider calls or paid generation. Direct incremental spend: $0; GitHub Actions account billing remains unverified.
 - Blocked: trusted actor/session resolution, mandatory `operator:manage`, approval authenticity/action binding, negative tests at every privileged HTTP/MCP boundary, durable recovery/reconciliation, live backup/restore, provider compatibility, observability/evaluation, sandbox, security audit and release/deployment guard.
 - Next: implement the trusted actor boundary in the owning core repository; do not enable operator administration or reconciliation writes until the full denial matrix and exact-head CI pass.
+
+
+# Run 43 — 2026-12-30 — MCP SDK and authorization boundary audit
+
+See [RUN43_MCP_SDK_BOUNDARY_AUDIT.md](./RUN43_MCP_SDK_BOUNDARY_AUDIT.md).
+
+- Rechecked Studio feature branch `upgrade/v8-foundation`, open draft PR #13 and core PR #19. Created rollback branch `backup/v8-foundation-pre-run43-mcp-sdk-audit-20261230` before the additive documentation commit.
+- Read the core Python MCP implementation, HTTP facade, operator identity service/tests and `requirements.txt`. Confirmed the core currently pins `mcp==2.3.0`; the runtime is Python, while the Studio facade is Node. The TypeScript SDK v2 is not a drop-in replacement for the Python SDK.
+- Current official MCP TypeScript SDK documentation identifies v2 as the stable line for the 2026-07-28 protocol specification; its authorization model verifies tokens issued by a separate authorization server and enforces scopes. It does not independently establish a human operator identity or approval authority.
+- Added `docs/v8/RUN43_MCP_SDK_BOUNDARY_AUDIT.md`. Documentation commit: `03ed867b5287051497151b2e46d0d2ea85556777`.
+- Rechecked core PR #19 workflow run `51712930129`: completed successfully. This remains the last cited core PR-head CI evidence and does not prove the missing trusted HTTP/MCP actor boundary.
+- No source, test, dependency, schema, database, user data, IndexedDB, memories, settings, backups, secrets, TAAFT allowlist, hosted settings or deployments changed. No files deleted. No tests/build run in this documentation-only increment.
+- No provider calls, paid generation, dependency or infrastructure spend. Direct incremental spend: $0; GitHub Actions account billing remains unverified.
+- Blocked: trusted operator principal and mandatory scope enforcement at privileged entry points, action-bound approval verification, denial matrix, durable reconciliation, live backup/restore, provider compatibility, observability/evaluation, sandbox, security audit and release/deployment guard.
+- Next: implement trusted operator principal and fail-closed authorization in the owning Python core repository with deterministic negative tests; keep PR #19 and Studio PR #13 draft and do not deploy.

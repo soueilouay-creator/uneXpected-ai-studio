@@ -342,3 +342,20 @@ See [RUN43_MCP_SDK_BOUNDARY_AUDIT.md](./RUN43_MCP_SDK_BOUNDARY_AUDIT.md).
 - No provider calls, paid generation, dependency or infrastructure spend. Direct incremental spend: $0; GitHub Actions account billing remains unverified.
 - Blocked: trusted operator principal and mandatory scope enforcement at privileged entry points, action-bound approval verification, denial matrix, durable reconciliation, live backup/restore, provider compatibility, observability/evaluation, sandbox, security audit and release/deployment guard.
 - Next: implement trusted operator principal and fail-closed authorization in the owning Python core repository with deterministic negative tests; keep PR #19 and Studio PR #13 draft and do not deploy.
+
+
+# Run 44 — 2026-12-31 — cross-repository operator boundary revalidation
+
+See [RUN44_CORE_OPERATOR_BOUNDARY_REVALIDATION.md](./RUN44_CORE_OPERATOR_BOUNDARY_REVALIDATION.md).
+
+- Rechecked Studio default branch, feature branch, PR #13 and core PR #19. Studio exact head before this increment was `493ed796febf40585be312fea017ee611b060f88`; core PR #19 remains at `f4232730a90c2a32268e417a650314768c975ad4`.
+- Re-inspected core `operator_identity.py`, `http_api.py`, `mcp_server.py`, operator identity tests and approval/coordinator interfaces. Confirmed the operator credential service exists and audits its own authorize calls, but its optional `actor_operator_id` is not a trusted remote principal. HTTP/MCP still authenticate the shared service token rather than a named human operator.
+- Confirmed the API accepts an approval context label but the coordinator has a separate ApprovalVerifier/bound-approval path; do not treat the `approver` string as proof. HTTP/MCP negative tests for forged labels and trusted-principal binding remain required.
+- Created rollback branch `backup/v8-foundation-pre-run44-core-boundary-20261231` from the pre-change Studio head.
+- Added `docs/v8/RUN44_CORE_OPERATOR_BOUNDARY_REVALIDATION.md`; document commit `04b1d133deaa7825225fab3f6d6a31d6ee01122b`.
+- Studio exact-head CI on prior head `493ed796febf40585be312fea017ee611b060f88`: mobile push `52660585316` and PR `52660592581` passed all steps including real Chromium IndexedDB backup/restore and Docker build; TAAFT push `52660585352` and PR `52660592548` passed syntax and integration steps.
+- Core PR #19 latest exact-head workflow remains `51712930129` on 2026-12-25; runtime, renderer E2E and PostgreSQL 17 jobs all succeeded. No newer core commit/CI was verified in this run; exact test totals were not available in the job metadata read-back.
+- No application source, tests, dependency, schema, database, user data, IndexedDB, memories, settings, backups, secrets, TAAFT allowlist, deployment or production setting changed. No files deleted.
+- No provider calls, paid generation, dependency or infrastructure spend. Direct incremental spend: $0; GitHub Actions account billing remains unverified.
+- Blocked: trusted human principal integration and mandatory `operator:manage` at privileged HTTP/MCP entry points; forged actor/approver denial tests; fresh core CI; durable recovery/reconciliation; provider compatibility; observability/evaluation; sandbox; live backup/restore; production deploy guard and release rollback.
+- Next: implement trusted-principal adapter and fail-closed scope enforcement in the core feature branch with HTTP/MCP denial tests. Keep PR #19 and Studio PR #13 draft and do not deploy.

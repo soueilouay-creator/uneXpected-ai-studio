@@ -359,3 +359,21 @@ See [RUN44_CORE_OPERATOR_BOUNDARY_REVALIDATION.md](./RUN44_CORE_OPERATOR_BOUNDAR
 - No provider calls, paid generation, dependency or infrastructure spend. Direct incremental spend: $0; GitHub Actions account billing remains unverified.
 - Blocked: trusted human principal integration and mandatory `operator:manage` at privileged HTTP/MCP entry points; forged actor/approver denial tests; fresh core CI; durable recovery/reconciliation; provider compatibility; observability/evaluation; sandbox; live backup/restore; production deploy guard and release rollback.
 - Next: implement trusted-principal adapter and fail-closed scope enforcement in the core feature branch with HTTP/MCP denial tests. Keep PR #19 and Studio PR #13 draft and do not deploy.
+
+
+
+# Run 45 — 2027-01-01 — fresh cross-repository source and CI evidence
+
+See [RUN45_FRESH_CORE_BOUNDARY_AND_CI_AUDIT.md](./RUN45_FRESH_CORE_BOUNDARY_AND_CI_AUDIT.md).
+
+- Rechecked canonical Studio repository metadata: default branch remains `main`; PR #13 remains open/draft/unmerged at head `63077b627afa1f0e3a097fe9ae0c1f18ffa91d36`. Comparison is 164 ahead / 0 behind, 58 changed paths, no removed paths.
+- Rechecked the separate core repository `soueilouay-creator/uneXxxx` and PR #19: repository exists, default branch `main`; PR remains open/draft/unmerged at `f4232730a90c2a32268e417a650314768c975ad4`.
+- Fetched core HTTP, operator identity and MCP source at the exact PR head SHA. Branch-name fetch returned 404; exact SHA fetch succeeded on one bounded retry. Shared service-token authorization still does not establish a named human operator principal. Operator credential service exists but is not wired as trusted HTTP/MCP actor context. MCP continues to state privileged actions are disabled.
+- Fresh Studio exact-head push runs: Mobile Integration `52884430550` and TAAFT `52884430652`, both successful. Pull-request runs: Mobile Integration `52884435974` and TAAFT `52884435940`, both successful. Run-level conclusions were available; test totals were not returned by this lookup.
+- Fresh core exact-head lookup returned only run `51712930129`, completed successfully; this remains the 2026-12-25 run and is not fresh CI evidence.
+- Rechecked current upstream docs: MCP TypeScript SDK v2 is stable and npm lists 2.6.0; DBOS TypeScript requires PostgreSQL and Node.js 20+; Mastra npm lists 1.44.1 Apache-2.0 and official runtime docs require Node.js 22.13+. No framework or dependency installed.
+- Created rollback branch `backup/v8-foundation-pre-run45-audit-20270101` from the exact pre-change Studio head.
+- Added `docs/v8/RUN45_FRESH_CORE_BOUNDARY_AND_CI_AUDIT.md`, commit `1bd1068a7b627742285fccd0715497ec526a4267`. No application source, tests, database, user data, settings, memories, backups, secrets, TAAFT configuration or deployment changed. No files deleted.
+- No provider calls, paid generation, dependency or infrastructure spend. Direct incremental spend: $0; GitHub Actions account billing remains unverified.
+- Blocked: trusted principal and mandatory `operator:manage` at privileged HTTP/MCP entry points; forged/missing/revoked/expired/suspended/under-scoped denial tests; approval binding and audit-failure atomicity; fresh core CI; remaining durability, provider, observability, sandbox, backup/restore and deployment-guard gates.
+- Next: implement the trusted-principal adapter and fail-closed scope enforcement in the core feature branch with HTTP/MCP denial tests. Keep PR #19 and Studio PR #13 draft and do not deploy.

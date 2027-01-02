@@ -377,3 +377,19 @@ See [RUN45_FRESH_CORE_BOUNDARY_AND_CI_AUDIT.md](./RUN45_FRESH_CORE_BOUNDARY_AND_
 - No provider calls, paid generation, dependency or infrastructure spend. Direct incremental spend: $0; GitHub Actions account billing remains unverified.
 - Blocked: trusted principal and mandatory `operator:manage` at privileged HTTP/MCP entry points; forged/missing/revoked/expired/suspended/under-scoped denial tests; approval binding and audit-failure atomicity; fresh core CI; remaining durability, provider, observability, sandbox, backup/restore and deployment-guard gates.
 - Next: implement the trusted-principal adapter and fail-closed scope enforcement in the core feature branch with HTTP/MCP denial tests. Keep PR #19 and Studio PR #13 draft and do not deploy.
+
+
+# Run 46 — 2027-01-02 — HTTP/MCP operator authorization test-coverage audit
+
+See [RUN46_HTTP_MCP_AUTH_TEST_COVERAGE.md](./RUN46_HTTP_MCP_AUTH_TEST_COVERAGE.md).
+
+- Rechecked Studio default branch `main`; PR #13 remains open/draft/unmerged at the pre-run head `6478fad9dc4c6fa950beb9f18bb3817a6717aa3e`. Rechecked core repository `soueilouay-creator/uneXxxx`; PR #19 remains open/draft/unmerged at `f4232730a90c2a32268e417a650314768c975ad4`.
+- Inspected core `operator_identity.py`, `http_api.py`, `mcp_server.py`, operator-identity tests and CI workflow at the exact PR head. Existing unit tests cover credential hashing, scope checks, expiry, revocation, suspension, rotation, concurrency, audit failure and additive schema preservation. They do not prove named human-principal propagation through HTTP/MCP.
+- Confirmed the core PR #19 is read-only recovery inspection and still reports privileged actions disabled. Shared service-token transport authorization is not individual human identity.
+- Exact-head core workflow lookup returned only successful run `51712930129` from 2026-12-25; no fresh core CI result exists for the current head.
+- Created rollback branch `backup/v8-foundation-pre-run46-auth-coverage-20270102` from pre-change Studio head `6478fad9dc4c6fa950beb9f18bb3817a6717aa3e`.
+- Added `docs/v8/RUN46_HTTP_MCP_AUTH_TEST_COVERAGE.md`, commit `d50a35b303756635272d87a80dd394ee3f87c583`. Appended this entry to the run log in a separate commit; both changes target only the Studio feature branch.
+- No core source/tests, Studio application source/tests, database, migrations, user data, IndexedDB, memories, settings, backups, secrets, deployments or provider configuration changed. No files deleted.
+- No dependencies/infrastructure added, provider requests or billable generation used. Direct incremental spend: $0; GitHub Actions account-level billing remains unverified.
+- Blocked: trusted principal adapter and fail-closed `operator:manage` enforcement; HTTP/MCP negative tests; approval binding and audit-failure atomicity; fresh core CI; durability/provider/observability/sandbox/release gates and production deploy guard.
+- Next: implement trusted-principal resolution and mandatory scope enforcement in the core feature branch, then run fresh exact-head core CI. Keep both PRs draft; do not deploy.
